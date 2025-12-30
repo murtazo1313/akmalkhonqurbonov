@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курбонов Акмалхон | Official</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* === CSS: СТИЛИ === */
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0b0b0b;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Канвас на фоне (зафиксирован) */
+        #canvas-background {
+            position: fixed; /* Фон стоит на месте при скролле */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle, #1a1a2e 0%, #000000 100%);
+        }
+
+        /* === ПЕРВЫЙ ЭКРАН (HERO) === */
+        .hero-screen {
+            height: 100vh; /* На всю высоту экрана */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Карточка профиля */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .avatar-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #00f2ff;
+            box-shadow: 0 0 20px #00f2ff;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #00f2ff, #00c3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-text {
+            font-size: 1.1rem;
+            color: #aaaaaa;
+            margin-bottom: 30px;
+            min-height: 1.5em;
+        }
+
+        .cursor {
+            color: #00f2ff;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* Кнопка */
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(45deg, #00f2ff, #0072ff);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.4);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 242, 255, 0.6);
+        }
+
+        /* === ВТОРОЙ ЭКРАН (О СЕБЕ) === */
+        .about-section {
+            min-height: 100vh; /* Тоже на весь экран */
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7); /* Затемнение фона */
+        }
+
+        .about-content {
+            max-width: 800px;
+            background: rgba(20, 20, 30, 0.9);
+            border: 1px solid #00f2ff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.1);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: #00f2ff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .contact-links a {
+            color: #00f2ff;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-bottom: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            border-bottom: 1px solid #00f2ff;
+            text-shadow: 0 0 10px #00f2ff;
+        }
+
+        /* Адаптив для мобилок */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-background"></canvas>
+
+    <div class="hero-screen">
+        <div class="card">
+            <div class="avatar-container">
+                <img src="https://via.placeholder.com/150" alt="Avatar" class="avatar-img">
+            </div>
+            
+            <h1>Курбонов Акмалхон</h1>
+            
+            <p class="typing-text">
+                <span id="text-target"></span><span class="cursor">|</span>
+            </p>
+
+            <a href="#about" class="btn">Узнать обо мне</a>
+        </div>
+    </div>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>Обо мне</h2>
+            <p>Привет! Я рад видеть вас на моем сайте. Я начинающий разработчик, который стремится создавать красивые и функциональные веб-проекты.</p>
+            
+            <p>Я изучаю HTML, CSS и JavaScript. Мне нравится разбираться в том, как устроен интернет, и воплощать идеи в коде. Моя цель — стать профессионалом в IT.</p>
+            
+            <p><strong>Мои навыки:</strong></p>
+            <ul style="margin-left: 20px; margin-bottom: 20px; color: #ddd;">
+                <li>Верстка сайтов</li>
+                <li>Работа с дизайном</li>
+                <li>Основы программирования</li>
+            </ul>
+
+            <h3>Связаться со мной:</h3>
+            <div class="contact-links">
+                <a href="https://t.me/твой_ник">Telegram</a>
+                <a href="https://instagram.com/твой_ник">Instagram</a>
+                <a href="mailto:твой@email.com">Email</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. ПЕЧАТНАЯ МАШИНКА
+        const textElement = document.getElementById('text-target');
+        const texts = ["Web Developer", "Курбонов Акмалхон", "Учусь новому", "Создаю будущее"];
+        let count = 0;
+        let index = 0;
+        let currentText = '';
+        let letter = '';
+
+        (function type() {
+            if (count === texts.length) { count = 0; }
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+            textElement.textContent = letter;
+            if (letter.length === currentText.length) {
+                count++;
+                index = 0;
+                setTimeout(type, 2000);
+            } else {
+                setTimeout(type, 100);
+            }
+        }());
+
+        // 2. ФОН С ЧАСТИЦАМИ
+        const canvas = document.getElementById("canvas-background");
+        const ctx = canvas.getContext("2d");
+        
+        // Функция для установки размера
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+
+        let particlesArray;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = '#00f2ff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            // Количество частиц зависит от размера экрана
+            let numberOfParticles = (canvas.height * canvas.width) / 10000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+                
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 242, 255, ${1 - distance/100})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            init();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
